@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tax News Widget - CPA Suite</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      margin: 0;
+    }
+    
+    .header {
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+    
+    .header h1 {
+      font-size: 32px;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📊 Tax News Widget Suite</h1>
+    <p>Smart tax news & legislative tracking for CPAs</p>
+  </div>
+  
+  <div class="container">
+    <tax-news-widget api-url="http://localhost:3000" include-arkansas="true" update-interval="3600000"></tax-news-widget>
+    <federal-bill-tracker api-url="http://localhost:3000" update-interval="86400000"></federal-bill-tracker>
+    <arkansas-bill-tracker api-url="http://localhost:3000" update-interval="86400000"></arkansas-bill-tracker>
+  </div>
+
+  <script src="http://localhost:3000/widgets/tax-news.js"></script>
+  <script src="http://localhost:3000/widgets/bill-tracker-federal.js"></script>
+  <script src="http://localhost:3000/widgets/bill-tracker-arkansas.js"></script>
+</body>
+</html>
